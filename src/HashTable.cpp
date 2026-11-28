@@ -32,8 +32,31 @@ HashTable::~HashTable() {
 }
 
 bool HashTable::insert(Student* s) {
-    (void)s;
-    return false;  // TODO
+    // reject null student pointer
+    if (s == nullptr) {
+        return false;
+    }
+
+    // find target bucket index for student id
+    int b = bucketOf(s->id);
+
+    // check bucket chain for duplicate id
+    Node* curr = buckets_[b];
+    while (curr != nullptr) {
+        if (curr->student->id == s->id) {
+            return false;
+        }
+        curr = curr->next;
+    }
+
+    // allocate new node and insert at the head of bucket chain
+    Node* newNode = new Node;
+    newNode->student = s;
+    newNode->next = buckets_[b];
+    buckets_[b] = newNode;
+    count_++;
+
+    return true;
 }
 
 Student* HashTable::find(int id) const {
