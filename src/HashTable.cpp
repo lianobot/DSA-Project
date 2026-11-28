@@ -55,6 +55,18 @@ int HashTable::bucketOf(int id) const {
 }
 
 int HashTable::bucketLength(int b) const {
-    (void)b;
-    return 0;  // TODO
+    // return 0 if bucket index is out of range
+    if (b < 0 || b >= bucketCount_) {
+        return 0;
+    }
+
+    // walk the linked list in bucket b and count nodes
+    int len = 0;
+    Node* curr = buckets_[b];
+    while (curr != nullptr) {
+        len++;
+        curr = curr->next;
+    }
+
+    return len;
 }
