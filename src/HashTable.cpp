@@ -3,7 +3,13 @@
 // OWNER: Member 2. STUB - replace each body. Contracts are in HashTable.h.
 
 HashTable::HashTable(int bucketCount) : buckets_(nullptr), bucketCount_(bucketCount < 1 ? 1 : bucketCount), count_(0) {
-    // TODO: allocate buckets_ (bucketCount_ chain heads, all nullptr)
+    // allocate array of chain head pointers
+    buckets_ = new Node*[bucketCount_];
+
+    // initialize every bucket head to nullptr
+    for (int i = 0; i < bucketCount_; ++i) {
+        buckets_[i] = nullptr;
+    }
 }
 
 HashTable::~HashTable() {
@@ -21,7 +27,8 @@ Student* HashTable::find(int id) const {
 }
 
 int HashTable::size() const {
-    return 0;  // TODO
+    // return total number of students stored in the table
+    return count_;
 }
 
 int HashTable::bucketOf(int id) const {
