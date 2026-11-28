@@ -74,6 +74,76 @@ void test_bucketOf_stays_in_range() {
     }
 }
 
+void test_large_table_insert_and_find() {
+    // test inserting and finding many students in a larger table
+    HashTable h(53);
+    const int n = 150;
+    Student s[150];
+    for (int i = 0; i < n; ++i) {
+        s[i] = mk(1000 + i);
+        CHECK(h.insert(&s[i]));
+    }
+    CHECK(h.size() == n);
+    for (int i = 0; i < n; ++i) {
+        CHECK(h.find(1000 + i) == &s[i]);
+    }
+    CHECK(h.find(9999) == nullptr);
+}
+
+void test_insert_order_independence() {
+    // inserting same students in forward vs reverse order gives same size and lookups
+    HashTable h1(11);
+    HashTable h2(11);
+    const int n = 25;
+    Student s[25];
+    for (int i = 0; i < n; ++i) {
+        s[i] = mk(200 + i * 3);
+    }
+
+    for (int i = 0; i < n; ++i) {
+        CHECK(h1.insert(&s[i]));
+    }
+    for (int i = n - 1; i >= 0; --i) {
+        CHECK(h2.insert(&s[i]));
+    }
+
+    CHECK(h1.size() == n);
+    CHECK(h2.size() == n);
+    for (int i = 0; i < n; ++i) {
+        CHECK(h1.find(200 + i * 3) == &s[i]);
+        CHECK(h2.find(200 + i * 3) == &s[i]);
+    }
+}
+
+void test_edge_cases_and_bounds() {
+    // non-positive bucketCount is treated as 1
+    HashTable hZero(0);
+    HashTable hNeg(-5);
+    Student a = mk(10);
+    Student b = mk(20);
+    CHECK(hZero.insert(&a));
+    CHECK(hZero.insert(&b));
+    CHECK(hZero.bucketOf(42) == 0);
+    CHECK(hZero.bucketLength(0) == 2);
+    CHECK(hZero.find(10) == &a);
+
+    CHECK(hNeg.insert(&a));
+    CHECK(hNeg.bucketLength(0) == 1);
+
+    // out-of-range bucketLength returns 0
+    CHECK(hZero.bucketLength(-1) == 0);
+    CHECK(hZero.bucketLength(1) == 0);
+    CHECK(hZero.bucketLength(100) == 0);
+
+    // negative id maps to valid non-negative bucket and can be found
+    HashTable hMod(7);
+    Student neg = mk(-15);
+    int bIdx = hMod.bucketOf(-15);
+    CHECK(bIdx >= 0 && bIdx < 7);
+    CHECK(hMod.insert(&neg));
+    CHECK(hMod.find(-15) == &neg);
+}
+
 // ---- OWNER: add your own tests above this line, then RUN() them below ----
 
 int main() {
