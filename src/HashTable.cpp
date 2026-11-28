@@ -13,7 +13,22 @@ HashTable::HashTable(int bucketCount) : buckets_(nullptr), bucketCount_(bucketCo
 }
 
 HashTable::~HashTable() {
-    // TODO: delete every chain node, then delete[] buckets_ (do NOT delete the Students)
+    // check that bucket array is allocated
+    if (buckets_ != nullptr) {
+        // walk each bucket chain and delete only the nodes, not the students
+        for (int i = 0; i < bucketCount_; ++i) {
+            Node* curr = buckets_[i];
+            while (curr != nullptr) {
+                Node* nextNode = curr->next;
+                delete curr;
+                curr = nextNode;
+            }
+        }
+        // free the bucket pointer array
+        delete[] buckets_;
+        buckets_ = nullptr;
+    }
+    count_ = 0;
 }
 
 bool HashTable::insert(Student* s) {
