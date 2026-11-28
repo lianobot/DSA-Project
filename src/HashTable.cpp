@@ -60,8 +60,20 @@ bool HashTable::insert(Student* s) {
 }
 
 Student* HashTable::find(int id) const {
-    (void)id;
-    return nullptr;  // TODO
+    // find target bucket index for id
+    int b = bucketOf(id);
+
+    // walk the linked list chain in bucket b
+    Node* curr = buckets_[b];
+    while (curr != nullptr) {
+        if (curr->student != nullptr && curr->student->id == id) {
+            return curr->student;
+        }
+        curr = curr->next;
+    }
+
+    // return nullptr if id is not found
+    return nullptr;
 }
 
 int HashTable::size() const {
