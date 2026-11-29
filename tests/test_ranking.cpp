@@ -106,7 +106,49 @@ void test_rank_from_list_does_not_reorder_list() {
     CHECK(l.at(1) != nullptr && l.at(1)->id == 2);
     delete[] r;
 }
+void test_sort_zero_degrees() {
+    Student s[4] = {
+        mk(40, "a", 2025, "c", 0),
+        mk(10, "b", 2025, "c", 0),
+        mk(30, "c", 2025, "c", 0),
+        mk(20, "d", 2025, "c", 0)
+    };
 
+    Student* p[4] = {
+        &s[0], &s[1], &s[2], &s[3]
+    };
+
+    mergeSortByDegree(p, 4);
+
+    CHECK(p[0]->id == 10);
+    CHECK(p[1]->id == 20);
+    CHECK(p[2]->id == 30);
+    CHECK(p[3]->id == 40);
+}
+void test_sort_after_degree_change() {
+    Student s[3] = {
+        mk(10, "a", 2025, "c", 5),
+        mk(20, "b", 2025, "c", 3),
+        mk(30, "c", 2025, "c", 1)
+    };
+
+    Student* p[3] = {
+        &s[0], &s[1], &s[2]
+    };
+
+    mergeSortByDegree(p, 3);
+
+    CHECK(p[0]->id == 10);
+
+    // Student 30 gains more friends
+    s[2].degree = 7;
+
+    mergeSortByDegree(p, 3);
+
+    CHECK(p[0] == &s[2]);
+    CHECK(p[1] == &s[0]);
+    CHECK(p[2] == &s[1]);
+}
 // ---- OWNER: add your own tests above this line, then RUN() them below ----
 
 int main() {
@@ -118,5 +160,10 @@ int main() {
     RUN(test_sort_larger_pseudorandom);
     RUN(test_rank_empty_list);
     RUN(test_rank_from_list_does_not_reorder_list);
+
+    // Member 3 additional tests
+    RUN(test_sort_zero_degrees);
+    RUN(test_sort_after_degree_change);
+
     return testSummary();
 }
