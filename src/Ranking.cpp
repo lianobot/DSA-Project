@@ -8,7 +8,7 @@ bool comesFirst(const Student* a, const Student* b) {
         return a->degree > b->degree;
     }
 
-    return a->id <= b->id;
+    return a->id < b->id;
 }
 
 // Merge two sorted halves

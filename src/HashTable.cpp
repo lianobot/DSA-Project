@@ -1,6 +1,6 @@
 #include "HashTable.h"
 
-// OWNER: Member 2. STUB - replace each body. Contracts are in HashTable.h.
+// OWNER: Member 2. Contracts are in HashTable.h.
 
 HashTable::HashTable(int bucketCount) : buckets_(nullptr), bucketCount_(bucketCount < 1 ? 1 : bucketCount), count_(0) {
     // allocate array of chain head pointers
