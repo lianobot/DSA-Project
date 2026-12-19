@@ -155,5 +155,8 @@ int main() {
     RUN(test_forced_collision_is_handled);
     RUN(test_single_bucket_table_still_works);
     RUN(test_bucketOf_stays_in_range);
+    RUN(test_large_table_insert_and_find);
+    RUN(test_insert_order_independence);
+    RUN(test_edge_cases_and_bounds);
     return testSummary();
 }

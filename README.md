@@ -1,50 +1,52 @@
-# CS-250 Semester Project - Social Network (Domain A), Fall 2026
+# CS-250 Semester Project: Social Network (Domain A)
 
-Console program: load students + friendships -> store (linked list) -> index (hash table) -> reachability (graph, BFS/DFS) -> ranking (merge sort) -> print.
+A console program that loads students and friendships from two CSV files, then:
 
-## Opening and running it (Visual Studio 2019/2022)
+1. stores the students in a **linked list** (Component 1)
+2. indexes them in a **hash table** for fast lookup by ID (Component 2)
+3. connects them in a **graph** and finds who is reachable with **BFS/DFS** (Component 3)
+4. ranks students by number of friends with a **merge sort** (Component 4, track B)
 
-1. Install the **"Desktop development with C++"** workload (it includes CMake support).
-2. **File > Open > Folder...** and pick this folder (the one with `CMakeLists.txt`). Wait for "CMake generation finished".
-3. Top toolbar: choose a startup item (`social\_app`, or any `test\_\*`) and press **Run** (Ctrl+F5).
-4. **Test > Test Explorer** (or Test > Run CTests) runs every test executable at once.
-5. Warnings show in the Error List. We build at `/W4`: **fix every warning in your own file.**
-
-Without VS: `cmake -S . -B build \&\& cmake --build build \&\& ctest --test-dir build --output-on-failure`.
-
-## Layout
+## Build and run
 
 ```
-src/    Record.h  LinkedList  HashTable  Graph  Ranking  Loader  Queue.h  Stack.h  main.cpp
-tests/  one test file per component, test\_integration.cpp, bench\_timing.cpp (the ONE timing comparison)
-data/   records.csv, edges.csv (real data) + bad\_\*.csv, empty\_records.csv, fake\_small\_\*.csv (test data)
-        expected\_bfs.txt, expected\_ranking.txt (the answers the integration test checks against)
-docs/   HANDOFF\_\*.md (one per teammate), REPORT\_TEMPLATE.md, LEAD\_CHECKLIST.md
-tools/  check\_rules.sh (strict g++ build + banned-STL scan), gen\_expected.py
+g++ -std=c++17 -Wall -Wextra -fsanitize=address,undefined -Isrc \
+    src/*.cpp -o social_app
+./social_app                              # uses data/records.csv and data/edges.csv
+./social_app data/records.csv data/edges.csv 118   # optional: choose the BFS start ID
 ```
 
-## Who writes what
+Run all checks (banned-STL scan, strict build, every test under the sanitizers): `bash tools/check_rules.sh`. Or use CMake: ( `cmake -S . -B build && cmake --build build && ctest --test-dir build`.)
 
-|File(s)|Owner|Test file that must go green|
-|-|-|-|
-|`src/LinkedList.cpp`|Member 1|`test\_linkedlist`|
-|`src/HashTable.cpp`|Member 2|`test\_hashtable` (+ run `bench\_timing`)|
-|`src/Ranking.cpp`|Member 3|`test\_ranking`|
-|`src/Graph.cpp`|Member 4|`test\_graph`|
-|headers, `Loader.cpp`, `main.cpp`, dataset, shared tests, CMake|team lead (Member 1)|`test\_loader`, `test\_integration`|
+## Folder layout
 
-**Headers are the contract.** Do not edit a `.h` file. If you need another private member or helper, message the team lead, who edits the header and tells everyone.
+| Folder | Contents |
+|---|---|
+| `src/` | The four components, the loader, and `main.cpp` |
+| `tests/` | One test file per component, plus the integration test and the timing benchmark |
+| `data/` | Real dataset (`records.csv`, `edges.csv`), hand-checked answers (`expected_*.txt`), and small files used by the tests |
+| `docs/` | Report notes |
 
-## Coding conventions (agreed at kickoff)
+## Team and roles
 
-* Classes `PascalCase`; functions and variables `camelCase`; private data members end with `\_`; constants `UPPER\_CASE`.
-* 4 spaces, no tabs; opening brace on the same line; one class per `.h/.cpp` pair; `#pragma once`.
-* No `using namespace std;`. Standard C++17 only (no `scanf\_s`, no `pch.h`, no `<windows.h>`): the graders build with g++.
-* Raw pointers + manual memory. **Every `new` has a matching `delete` in a destructor.** Only `LinkedList` owns `Student` objects.
-* **No STL containers in Components 1-4** (`vector list deque stack queue map unordered\_map set priority\_queue`, also no `std::sort`). `std::string`, `iostream`, `fstream`, `chrono` are fine.
-* Commit under your **own** name, small and often, with messages like `HashTable: implement find()`.
+| Member | Role | Files |
+|---|---|---|
+| (Muhammad Abdullah Rishi, 551832) | Storage + Test and integration | `LinkedList`, `Loader`, `test_integration` |
+| (Mubeen Fatima, Reg. No) | Validation and lookup | `HashTable`, `bench_timing` |
+| (Afeera Usman, 551938) | Smart feature | `Ranking` |
+| (Basma Hussain, 576677) | Graph and data | `Graph`, `data/` |
 
-## Attribution (copy into the report)
+## Coding conventions
 
-* Each member records which lab each of their `.cpp` files started from and what changed.
+* Classes `PascalCase`, functions and variables `camelCase`, private members end with `_`, constants `UPPER_CASE`.
+* 4 spaces, braces on the same line, one class per `.h`/`.cpp` pair.
+* Raw pointers and manual memory: every `new` has a matching `delete`. Only `LinkedList` owns `Student` objects; the hash table and graph hold `Student*` pointers into it.
+* No STL containers in Components 1-4. `std::string` and iostream are allowed.
+* Commit under your own name with small messages, e.g. `HashTable: implement find()`.
 
+## Input format
+
+* `records.csv`: `id,name,batch,club`
+* `edges.csv`: `source_id,target_id`
+
+On load, a duplicate ID, an edge to an unknown ID, a self-loop, a duplicate edge, or a malformed row is rejected and reported as `[REJECTED] <file> line N: reason`.

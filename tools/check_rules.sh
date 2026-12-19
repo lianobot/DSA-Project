@@ -3,7 +3,7 @@
 # Mirrors the handout's self-check items 1 and 3 (the graders compile with g++).
 set -u
 fail=0
-COMPONENT_FILES="src/LinkedList.h src/LinkedList.cpp src/HashTable.h src/HashTable.cpp src/Graph.h src/Graph.cpp src/Ranking.h src/Ranking.cpp src/Queue.h src/Stack.h"
+COMPONENT_FILES="src/LinkedList.h src/LinkedList.cpp src/HashTable.h src/HashTable.cpp src/Graph.h src/Graph.cpp src/Ranking.h src/Ranking.cpp"
 
 echo "== 1. Banned STL containers in Components 1-4 =="
 if grep -nE '#include *<(vector|list|deque|stack|queue|map|unordered_map|set|unordered_set|priority_queue|array|forward_list|algorithm)>|std::(vector|list|deque|stack|queue|map|unordered_map|set|priority_queue)\b|std::sort' $COMPONENT_FILES; then
