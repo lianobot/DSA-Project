@@ -32,7 +32,7 @@ Run all checks (banned-STL scan, strict build, every test under the sanitizers):
 | Member | Role | Files |
 |---|---|---|
 | (Muhammad Abdullah Rishi, 551832) | Storage + Test and integration | `LinkedList`, `Loader`, `test_integration` |
-| (Mubeen Fatima, Reg. No) | Validation and lookup | `HashTable`, `bench_timing` |
+| (Mubeen Fatima, 576677) | Validation and lookup | `HashTable`, `bench_timing` |
 | (Afeera Usman, 551938) | Smart feature | `Ranking` |
 | (Basma Hussain, 576677) | Graph and data | `Graph`, `data/` |
 
